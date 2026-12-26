@@ -1,116 +1,94 @@
 # MeadMastery
 
-Mead quality from 1★ to 5★, a new **Fermenting** skill, and two small brewing stations that turn weak meads into strong ones and back.
+Brew a stronger mead for a boss fight or split your best bottle with a friend. MeadMastery adds **1★–5★ meads**, a **Fermenting** skill and two stations that let you trade quantity for quality.
 
-Requires **Valheim 1.0** or newer.
+**Valheim 1.0+** · Single-player and multiplayer · English, Ukrainian, Russian and Polish
 
-## What it adds
+[GitHub](https://github.com/dotsenkodima04/MeadMastery) · [Report a bug or suggest a mod](https://github.com/dotsenkodima04/MeadMastery/issues)
 
-### Star quality for meads
+## Your first batch
 
-Every bottle that comes out of a fermenter rolls its own quality. The roll uses the Fermenting skill of the player who filled the fermenter.
+1. Craft a mead base at the **Mead Ketill** and fill a **Fermenter** as usual.
+2. Collect the bottles. Each rolls its own quality using the Fermenting skill of the player who **filled** the fermenter. Anyone in your group can collect the batch.
+3. Check the tooltip to see what the stars changed. Your existing 1★ meads still stack with new 1★ bottles.
 
-| Fermenting skill | What opens |
-|---|---|
-| 0 | 2★ becomes possible |
-| 25 | 3★ |
-| 50 | 4★ |
-| 75 | 5★ |
+## Brewing stations
 
-Every skill level raises the chances, with the biggest jump right after each milestone. At skill 100 an average bottle is a little over 3★ and about one in eight is 5★.
+Use the **Hammer** near a **Workbench** to build either station. Both need shelter and a roof. Losing shelter can reset a batch. Each conversion takes **10 minutes** by default.
 
-Each star above the first gives **+20% duration** and **+10% amount**:
+### Evaporator
 
-- Buff meads (resistances, stamina regeneration and similar) last longer.
-- Healing, stamina and eitr meads restore more. Their cooldown stays vanilla.
-- Potions that restore instantly (health, stamina, eitr, adrenaline) restore more.
-- Shield potions last longer and absorb more.
+![Evaporator](https://raw.githubusercontent.com/dotsenkodima04/MeadMastery/main/art/source/Icons/Reducer.png)
 
-1★ meads are identical to vanilla ones and stack with your old supplies. The tooltip shows the real values for the bottle's quality.
+Turn **3 bottles of the same mead and quality** (1★–4★) into **1 bottle one star higher**. For example, three 2★ bottles make one 3★ bottle.
 
-### Fermenting skill
+**Build the Evaporator** with 20 fine wood, 3 bronze, 4 copper and 5 resin. Leave a vent for smoke from the coals.
 
-A regular 0–100 skill. You gain experience for crafting mead bases, filling fermenters and collecting from the new stations.
+![Thickening Base](https://raw.githubusercontent.com/dotsenkodima04/MeadMastery/main/art/source/Icons/ReductionBase.png)
 
-### Two stations
+**Craft one Thickening Base** at the Mead Ketill with 5 honey, 2 dandelion and 2 thistle. Each batch uses one base.
 
-Both are built with the hammer near a workbench and are smaller than the vanilla fermenter.
+### Bottling Cask
 
-| Station | Cost |
-|---|---|
-| Evaporator | 20 fine wood, 3 bronze, 4 copper, 5 resin |
-| Bottling cask | 15 fine wood, 2 bronze, 2 tin, 5 resin |
+![Bottling Cask](https://raw.githubusercontent.com/dotsenkodima04/MeadMastery/main/art/source/Icons/Diluter.png)
 
-| Station | In | Out |
-|---|---|---|
-| **Evaporator** | 3 identical meads of N★ + 1 thickening base | 1 mead of (N+1)★ |
-| **Bottling cask** | 1 mead of N★ (2★ or better) + 1 dilution base | 2 meads of (N−1)★ |
+Split **1 bottle** (2★–5★) into **2 bottles one star lower**. For example, one 3★ bottle makes two 2★ bottles.
 
-- Press **E** to load meads and the base from your inventory in one go. The hover text shows what will be taken.
-- **Shift + E** switches to another mead kind if several fit.
-- Processing takes 10 minutes. Press **E** again to collect.
-- Like the vanilla fermenter, both stations **need a roof**.
-- The evaporator burns coals and makes **real smoke**: indoors it needs a vent, just like a fire.
-- If a station is destroyed, its contents drop to the ground.
+**Build the Bottling Cask** with 15 fine wood, 2 bronze, 2 tin and 5 resin.
 
-### Two bases
+![Dilution Base](https://raw.githubusercontent.com/dotsenkodima04/MeadMastery/main/art/source/Icons/DilutionBase.png)
 
-Crafted at the **Mead Ketill**, stack up to 10.
+**Craft one Dilution Base** at the Mead Ketill with 5 honey, 3 blueberries and 3 raspberries. Each batch uses one base.
 
-| Base | Recipe |
-|---|---|
-| Thickening base | 5 honey, 2 dandelion, 2 thistle |
-| Dilution base | 5 honey, 3 blueberries, 3 raspberries |
+### Using either station
 
-## Other mods
+| Default controls | Action |
+| --- | --- |
+| **Shift + E** | Cycle through eligible drinks before loading. The prompt shows what the station will take. |
+| **E** | Load the selected mead and its base from your inventory. |
+| **E** when ready | Collect the finished drinks. |
 
-Any drink with a status effect that comes out of a fermenter counts as a mead, including meads from other mods and from modded fermenters. Fermented food does not get stars. Extra items can be added or excluded in the config (`ExtraMeadPrefabs`, `ExcludedPrefabs`).
+Dismantling a station returns the ingredients of an unfinished batch or the drinks from a completed one.
 
-Meads used as ingredients in other recipes are counted across all star levels, and the lowest stars are consumed first.
+## Fermenting and quality
 
-### ValheimCuisine
+Gain experience by crafting mead bases, filling fermenters and collecting from either station. Higher skill improves each bottle’s chances. New star tiers become possible **above** skill levels 0, 25, 50 and 75. At level 100, about **one bottle in eight** rolls 5★.
 
-No dependency: if ValheimCuisine is installed the two mods work together, otherwise nothing changes.
+| Quality | Buff duration | Amount restored |
+| --- | ---: | ---: |
+| 1★ | Unchanged | Unchanged |
+| 2★ | +20% | +10% |
+| 3★ | +40% | +20% |
+| 4★ | +60% | +30% |
+| 5★ | +80% | +40% |
 
-- Meads, ales and blaand from the fermenter and the Great Fermenter roll stars like vanilla meads.
-- Dvergr Cauldron potions roll stars too.
-- Fermented food stays plain food.
-- Potions that are crafted, bought or dropped (Völva's Cauldron, Fuling Cauldron, Eldhrímnir, Haldor's philters) are always 1★. They can be raised in the evaporator and split in the bottling cask. The list is the `StarPotionPrefabs` setting.
+Resistance meads last longer. Healing, stamina and eitr meads restore more without changing their cooldowns. Supported shield potions last longer and absorb more damage.
 
-## Configuration
+## Mod compatibility
 
-`BepInEx/config/com.valmods.meadmastery.cfg` is created on first launch. Balance settings are synced from the server.
+### [ValheimCuisine](https://thunderstore.io/c/valheim/p/Xutz/ValheimCuisine/) — tested and supported
 
-| Setting | Default | Meaning |
-|---|---|---|
-| `DurationBonusPerStar` / `AmountBonusPerStar` | 0.2 / 0.1 | Bonus per star |
-| `StarThresholds` | 0,25,50,75 | Skill levels that open 2★–5★ |
-| `StarCaps` | 1,0.75,0.55,0.3 | Chance of each step at skill 100 |
-| `StarCurveExponent` | 0.7 | Curve shape |
-| `StarChanceScale` | 1 | Global chance multiplier |
-| `ThickenInputCount` / `DiluteOutputCount` | 3 / 2 | Station ratios |
-| `BarrelProcessTimeSeconds` | 600 | Processing time |
-| `RequireRoof` | true | Stations work only under a roof |
-| `StarPotionPrefabs` | ValheimCuisine potions | Non-fermented potions that may carry stars through the stations |
-| `RealSmoke` | true | Real smoke from the evaporator; `false` leaves a small cosmetic wisp |
-| `ThickenBaseRecipe` / `DiluteBaseRecipe` | see above | Base recipes |
-| `XpCauldron` / `XpFermenter` / `XpBarrel` | 0.5 / 1.5 / 1 | Skill experience |
-| `BarrelModelScale` | 1 | Station model size, local setting |
+MeadMastery includes specific support for ValheimCuisine. **It’s optional.** Install both mods in the same profile and launch the game. No separate compatibility patch is needed.
 
-## Languages
+- **Fermenter and Great Fermenter** — brew meads, ales and blaand as usual. Each bottle rolls for stars. Fermented foods stay unchanged.
+- **Dvergr Cauldron** — eligible potions roll for stars too.
+- **Crafted, purchased or looted potions** — supported 1★ potions can be concentrated in the Evaporator. From 2★ onward, you can split them in the Bottling Cask.
+- **Cooking with mead** — recipes count different star levels together and use the lowest quality first.
 
-English, Ukrainian, Russian and Polish, worded after the game's own texts. Other languages show English. Extra translations can be added as Jotunn translation files (`Translations/<Language>/*.json` in the plugin folder) without changing the mod.
+Empty your stations before removing a mod that supplies drinks stored inside them.
+
+### Other drink and brewing mods
+
+MeadMastery can detect eligible drinks from other fermenters, but **other content mods haven’t been tested**. Want support for a favorite mod? [Open a GitHub issue](https://github.com/dotsenkodima04/MeadMastery/issues/new) with its Thunderstore link, version, drink name and how you make it. For a bug, include what happened and what you expected.
 
 ## Installation
 
-Install with a mod manager, or copy the contents of `plugins` into `BepInEx/plugins/MeadMastery`. Requires BepInExPack Valheim and Jotunn.
+Install MeadMastery with [r2modman](https://thunderstore.io/c/valheim/p/ebkr/r2modman/) or your preferred mod manager. Required dependencies are [BepInExPack Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/) and [Jötunn](https://thunderstore.io/c/valheim/p/ValheimModding/Jotunn/).
 
-In multiplayer the mod must be installed on the server and on every client.
+**Manual installation** — Install both dependencies. Copy the contents of the archive’s `plugins` folder into `BepInEx/plugins/MeadMastery/`. Keep `MeadMastery.dll` and `Assets` together.
 
-## For mod authors
+**Multiplayer** — Install the same release on the server and every client. The server syncs balance settings.
 
-```csharp
-MeadMastery.API.RegisterMead("MyCustomMead");
-MeadMastery.API.UnregisterMead("SomePrefab");
-bool isMead = MeadMastery.API.IsMead("MeadHealthMinor");
-```
+After the first launch, look for `com.valmods.meadmastery` in your mod manager’s config editor. Each setting includes a description.
+
+[Source code](https://github.com/dotsenkodima04/MeadMastery) · [Changelog](https://github.com/dotsenkodima04/MeadMastery/blob/main/thunderstore/CHANGELOG.md) · [Feedback and support](https://github.com/dotsenkodima04/MeadMastery/issues)
