@@ -1,0 +1,6 @@
+# Текст зберігається з LF на всіх системах; моделі та зображення — двійкові файли
+* text=auto eol=lf
+*.mmodel binary
+*.glb binary
+*.png binary
+*.zip binary
