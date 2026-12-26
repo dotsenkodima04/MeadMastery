@@ -15,6 +15,9 @@ namespace MeadMastery
     ///   «готово», «забрати», «порожньо», «додати» — як у ванільних плавильні, вулика й бочки бродіння.
     /// Повідомлення, які в грі вже є слово в слово, беруться прямо з неї ($msg_added, $msg_wrongitem,
     /// $piece_fermenter_needroof, $piece_fermenter_exposed) і тому перекладені всіма мовами гри.
+    /// У самих перекладах не має бути токенів ($KEY_Use, $item_...): гра розгортає токени лише в тексті,
+    /// який їй передали, а всередину підставленого перекладу вже не заглядає — клавіша лишилась би
+    /// написом «$KEY_Use». Тому рядки з клавішею складаються в коді з окремих слів.
     /// Мови, яких тут немає, отримують англійський текст. Переклад можна додати й без зміни мода:
     /// Jotunn сам читає файли Translations/&lt;Мова&gt;/*.json із теки плагіна.
     /// </summary>
@@ -43,7 +46,8 @@ namespace MeadMastery
                 { "mm_barrel_other_kind", "Other mead" },
                 { "mm_barrel_no_base", "no base in inventory" },
                 { "mm_barrel_selected", "Selected" },
-                { "mm_barrel_ready", "Done! [<color=yellow><b>$KEY_Use</b></color>] Collect" },
+                { "mm_barrel_ready", "Done!" },
+                { "mm_barrel_collect", "Collect" },
                 { "mm_barrel_processing", "Processing" },
                 { "mm_barrel_needs", "Loaded" },
                 { "mm_barrel_wrong_quality", "This quality can't be used here" },
@@ -72,7 +76,8 @@ namespace MeadMastery
                 { "mm_barrel_other_kind", "Інша медовиця" },
                 { "mm_barrel_no_base", "серед речей немає основи" },
                 { "mm_barrel_selected", "Вибрано" },
-                { "mm_barrel_ready", "Готово! [<color=yellow><b>$KEY_Use</b></color>] Забрати" },
+                { "mm_barrel_ready", "Готово!" },
+                { "mm_barrel_collect", "Забрати" },
                 { "mm_barrel_processing", "Обробка" },
                 { "mm_barrel_needs", "Завантажено" },
                 { "mm_barrel_wrong_quality", "Ця якість сюди не підходить" },
@@ -101,7 +106,8 @@ namespace MeadMastery
                 { "mm_barrel_other_kind", "Другая медовуха" },
                 { "mm_barrel_no_base", "в инвентаре нет основы" },
                 { "mm_barrel_selected", "Выбрано" },
-                { "mm_barrel_ready", "Готово! [<color=yellow><b>$KEY_Use</b></color>] Забрать" },
+                { "mm_barrel_ready", "Готово!" },
+                { "mm_barrel_collect", "Забрать" },
                 { "mm_barrel_processing", "Обработка" },
                 { "mm_barrel_needs", "Загружено" },
                 { "mm_barrel_wrong_quality", "Это качество сюда не подходит" },
@@ -130,7 +136,8 @@ namespace MeadMastery
                 { "mm_barrel_other_kind", "Inny miód pitny" },
                 { "mm_barrel_no_base", "brak bazy w ekwipunku" },
                 { "mm_barrel_selected", "Wybrano" },
-                { "mm_barrel_ready", "Gotowe! [<color=yellow><b>$KEY_Use</b></color>] Wyjmij" },
+                { "mm_barrel_ready", "Gotowe!" },
+                { "mm_barrel_collect", "Wyjmij" },
                 { "mm_barrel_processing", "Przetwarzanie" },
                 { "mm_barrel_needs", "Załadowano" },
                 { "mm_barrel_wrong_quality", "Ta jakość tutaj nie pasuje" },

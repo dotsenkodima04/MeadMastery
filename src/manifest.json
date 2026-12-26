@@ -1,7 +1,7 @@
 {
   "name": "MeadMastery",
   "version_number": "1.0.0",
-  "website_url": "",
+  "website_url": "https://github.com/dotsenkodima04/MeadMastery",
   "description": "Star quality (1-5) for meads, a Fermenting skill, an evaporator and a bottling cask to trade quantity for quality. Works with ValheimCuisine. EN/UK/RU/PL.",
   "dependencies": [
     "denikson-BepInExPack_Valheim-5.4.2333",

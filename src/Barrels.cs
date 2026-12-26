@@ -300,6 +300,9 @@ namespace MeadMastery
         private bool Unsheltered => !_hasRoof || _exposed;
 
         /// <summary>Ванільний текст причини: «потрібен дах» або «надто відкрите місце».</summary>
+        // «Готово! [E] Забрати». Клавіша стоїть тут, а не в перекладі: токени всередині перекладу гра не розгортає.
+        private const string ReadyText = "$mm_barrel_ready [<color=yellow><b>$KEY_Use</b></color>] $mm_barrel_collect";
+
         private string ShelterProblem => !_hasRoof ? "$piece_fermenter_needroof" : "$piece_fermenter_exposed";
 
         /// <summary>
@@ -536,7 +539,7 @@ namespace MeadMastery
             ZDO zdo = _nview.GetZDO();
 
             if (IsProcessing()) { user.Message(MessageHud.MessageType.Center, "$mm_barrel_busy"); return true; }
-            if (IsReady()) { user.Message(MessageHud.MessageType.Center, "$mm_barrel_ready"); return true; }
+            if (IsReady()) { user.Message(MessageHud.MessageType.Center, ReadyText); return true; }
 
             UpdateCover(0f, force: true);
             if (Unsheltered) { user.Message(MessageHud.MessageType.Center, ShelterProblem); return true; }
@@ -852,7 +855,7 @@ namespace MeadMastery
             ZDO zdo = _nview.GetZDO();
             string header = Localization.instance.Localize(m_nameToken) + "\n";
 
-            if (IsReady()) return Localization.instance.Localize(header + "$mm_barrel_ready");
+            if (IsReady()) return Localization.instance.Localize(header + ReadyText);
 
             if (IsProcessing())
             {

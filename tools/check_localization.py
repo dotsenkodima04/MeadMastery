@@ -26,9 +26,9 @@ for lang, table in langs.items():
     if extra: problems.append(f"{lang}: зайві ключі {extra}")
     if empty: problems.append(f"{lang}: порожні рядки {empty}")
     for k, v in table.items():
-        # розмітка клавіші має збігатися з англійською
-        if ("$KEY_Use" in reference.get(k, "")) != ("$KEY_Use" in v):
-            problems.append(f"{lang}: {k} — розмітка клавіші відрізняється від англійської")
+        # гра не розгортає токени всередині перекладу: «$KEY_Use» так і лишився б написом на екрані
+        if "$" in v:
+            problems.append(f"{lang}: {k} — у перекладі є токен ($...), гра його не розгорне; склади рядок у коді")
 
 used = set()
 for path in glob.glob(os.path.join(root, "src", "*.cs")):
