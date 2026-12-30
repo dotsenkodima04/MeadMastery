@@ -1,6 +1,6 @@
 {
   "name": "MeadMastery",
-  "version_number": "1.0.0",
+  "version_number": "1.0.1",
   "website_url": "https://github.com/dotsenkodima04/MeadMastery",
   "description": "Brew 1–5★ meads, train Fermenting and trade strength for quantity with the Evaporator and Bottling Cask. Supports ValheimCuisine. EN / UK / RU / PL.",
   "dependencies": [

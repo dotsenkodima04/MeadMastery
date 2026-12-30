@@ -125,8 +125,10 @@ namespace MeadMastery
         /// Створює під <paramref name="parent"/> корінь вигляду з дочірніми об'єктами: по одному
         /// на кожну деталь моделі (MeshFilter + MeshRenderer зі спільним матеріалом) і по порожньому
         /// Transform на кожен якір. Шар об'єктів береться від батька.
+        /// З withMeshes = false (сервер без графіки) деталі — порожні об'єкти: та сама ієрархія
+        /// й ті самі якорі, але без сіток і матеріалів.
         /// </summary>
-        public static BuiltModel Build(ModelFile model, Material material, Transform parent, string rootName = DefaultRootName)
+        public static BuiltModel Build(ModelFile model, Material material, Transform parent, string rootName = DefaultRootName, bool withMeshes = true)
         {
             if (model == null) throw new ArgumentNullException(nameof(model));
             if (parent == null) throw new ArgumentNullException(nameof(parent));
@@ -137,8 +139,11 @@ namespace MeadMastery
             foreach (ModelFile.Part part in model.Parts)
             {
                 GameObject go = NewChild(part.Name, built.Root.transform, layer);
-                go.AddComponent<MeshFilter>().sharedMesh = CreateMesh(part);
-                go.AddComponent<MeshRenderer>().sharedMaterial = material;
+                if (withMeshes)
+                {
+                    go.AddComponent<MeshFilter>().sharedMesh = CreateMesh(part);
+                    go.AddComponent<MeshRenderer>().sharedMaterial = material;
+                }
                 built.Parts[part.Name] = go;
             }
 

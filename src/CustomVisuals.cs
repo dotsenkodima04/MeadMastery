@@ -27,6 +27,18 @@ namespace MeadMastery
     {
         public const string VisualRootName = "mm_visual";
 
+        /// <summary>
+        /// Виділений сервер працює без графіки (-nographics): шейдери там — порожні заглушки без властивостей,
+        /// тому будь-яка робота з матеріалами падає («shader has no _MainTex»), і мод раніше відкочувався
+        /// до ванільної бочки з її розмірами, точкою видачі й ефектами. Це не лише попередження в журналі:
+        /// сервер буває власником об'єктів, і тоді в гравців продукт з'являвся б не там і з чужими ефектами.
+        ///
+        /// Тому на сервері береться все, що впливає на гру (габарити й колайдер, точка даху, точка видачі,
+        /// списки ефектів, затримка видачі, гнізда станів), і пропускається все, що лише малюється
+        /// (текстури, матеріали, сітки, частинки, світло, значки).
+        /// </summary>
+        internal static bool Headless => SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null;
+
         private const string WorkingPrefix = "Working_";
         private const string ReadyPrefix = "Ready_";
         private const string EffectPrefix = "FX_";
@@ -43,25 +55,30 @@ namespace MeadMastery
             try
             {
                 // 1) Завантаження і пошук — без змін у префабі
+                bool headless = Headless;
                 ModelFile model = ModelBuilder.LoadModel(modelName);
-                Texture2D texture = ModelBuilder.LoadTexture(modelName + ".png");
+                Texture2D texture = headless ? null : ModelBuilder.LoadTexture(modelName + ".png");
 
                 MeshRenderer body = FindLargestMeshRenderer(prefab);
-                if (body == null || body.sharedMaterial == null)
-                {
-                    throw new InvalidOperationException("vanilla body renderer not found");
-                }
+                if (body == null) throw new InvalidOperationException("vanilla body renderer not found");
 
-                Material sourceMaterial = body.sharedMaterial;
-                Material material = CloneMaterial(sourceMaterial, texture, "MM_" + modelName);
-                bool metal = ApplyMetalMask(material, sourceMaterial, modelName + ".metal.png");
+                Material material = null;
+                bool metal = false;
+                if (!headless)
+                {
+                    if (body.sharedMaterial == null) throw new InvalidOperationException("vanilla body material not found");
+                    Material sourceMaterial = body.sharedMaterial;
+                    material = CloneMaterial(sourceMaterial, texture, "MM_" + modelName);
+                    metal = ApplyMetalMask(material, sourceMaterial, modelName + ".metal.png");
+                }
                 int layer = body.gameObject.layer;
                 Transform visualParent = body.transform.parent != null ? body.transform.parent : prefab.transform;
 
                 GameObject vanillaProcessing = barrel.m_processingObject;
                 GameObject vanillaReady = barrel.m_readyObject;
-                ParticleSystemRenderer steamSource = FindParticles(vanillaProcessing, "smoke");
-                ParticleSystemRenderer dripSource = FindParticles(vanillaProcessing, "bubbles");
+                // Без графіки джерел частинок не шукаємо: цикл ефектів нижче тоді нічого не створює
+                ParticleSystemRenderer steamSource = headless ? null : FindParticles(vanillaProcessing, "smoke");
+                ParticleSystemRenderer dripSource = headless ? null : FindParticles(vanillaProcessing, "bubbles");
 
                 // 2) Прибираємо ванільний вигляд
                 foreach (Collider collider in body.GetComponents<Collider>())
@@ -93,11 +110,11 @@ namespace MeadMastery
                 }
 
                 // 3) Новий вигляд
-                BuiltModel built = ModelBuilder.Build(model, material, visualParent, VisualRootName);
+                BuiltModel built = ModelBuilder.Build(model, material, visualParent, VisualRootName, withMeshes: !headless);
                 Transform root = built.Root.transform;
                 root.localScale = Vector3.one * scale;
 
-                bool glow = ApplyGlow(built, material, texture, modelName);
+                bool glow = !headless && ApplyGlow(built, material, texture, modelName);
 
                 // Точка перевірки даху у ферментера стоїть на 2 м — вище за наші моделі; опускаємо під їхній верх,
                 // щоб низька стеля над бочкою теж рахувалась дахом.
@@ -119,7 +136,7 @@ namespace MeadMastery
                 bool readySound = MoveChildByName(vanillaReady, "SFX", ready.transform);
 
                 // Жар не лише світиться сам, а й підсвічує вугілля, раму та підлогу довкола
-                int emberLights = AddEmberLights(built, processing.transform);
+                int emberLights = headless ? 0 : AddEmberLights(built, processing.transform);
 
                 int particles = 0;
                 string smokeInfo = "none";
@@ -185,9 +202,14 @@ namespace MeadMastery
                 SetLayerRecursively(built.Root, layer);
 
                 // Значок у меню будівництва: без нього обидві бочки показували б значок ванільної бочки бродіння.
-                bool pieceIcon = ApplyPieceIcon(prefab, modelName + ".icon.png");
+                bool pieceIcon = !headless && ApplyPieceIcon(prefab, modelName + ".icon.png");
 
-                if (MeadMasteryPlugin.Diag)
+                if (headless)
+                {
+                    Jotunn.Logger.LogInfo($"MeadMastery: no graphics device (dedicated server), '{prefab.name}' set up without visuals: " +
+                                          $"collider, roof point, output {(outputs.Count > 0 ? outputs[0].name : "vanilla")}, effects");
+                }
+                else if (MeadMasteryPlugin.Diag)
                 {
                     Jotunn.Logger.LogInfo(
                         $"MeadMastery visuals: {modelName} applied to '{prefab.name}': {model.Parts.Count} meshes, {particles} particle effects, drip fall [{string.Join(", ", dripHeights)}], " +
@@ -228,9 +250,10 @@ namespace MeadMastery
         {
             try
             {
+                bool headless = Headless;
                 ModelFile model = ModelBuilder.LoadModel(modelName);
-                Texture2D texture = ModelBuilder.LoadTexture(modelName + ".png");
-                Sprite icon = ModelBuilder.LoadSprite(modelName + ".icon.png");
+                Texture2D texture = headless ? null : ModelBuilder.LoadTexture(modelName + ".png");
+                Sprite icon = headless ? null : ModelBuilder.LoadSprite(modelName + ".icon.png");
 
                 ModelFile.Part bodyPart = model.FindPart(ModelFile.BodyPartName);
                 if (bodyPart == null) throw new InvalidOperationException("model has no Body part");
@@ -238,18 +261,21 @@ namespace MeadMastery
                 GameObject prefab = item.ItemPrefab;
                 MeshRenderer renderer = FindLargestMeshRenderer(prefab);
                 MeshFilter filter = renderer != null ? renderer.GetComponent<MeshFilter>() : null;
-                if (renderer == null || filter == null || renderer.sharedMaterial == null)
+                if (renderer == null || filter == null)
                 {
                     throw new InvalidOperationException("vanilla item mesh not found");
                 }
 
-                Material material = CloneMaterial(renderer.sharedMaterial, texture, "MM_" + modelName);
-                Mesh mesh = ModelBuilder.CreateMesh(bodyPart);
-
                 // Модель зроблена в метрах з опорою в центрі дна; ванільна сітка мала власний масштаб і зсув
                 Transform visual = renderer.transform;
-                filter.sharedMesh = mesh;
-                renderer.sharedMaterial = material;
+                Material material = null;
+                if (!headless)
+                {
+                    if (renderer.sharedMaterial == null) throw new InvalidOperationException("vanilla item material not found");
+                    material = CloneMaterial(renderer.sharedMaterial, texture, "MM_" + modelName);
+                    filter.sharedMesh = ModelBuilder.CreateMesh(bodyPart);
+                    renderer.sharedMaterial = material;
+                }
                 if (visual != prefab.transform)
                 {
                     visual.localPosition = Vector3.zero;
@@ -264,6 +290,9 @@ namespace MeadMastery
                 }
                 BoxCollider box = visual.gameObject.AddComponent<BoxCollider>();
                 SetBounds(box, model);
+
+                // На сервері лишається ванільний значок: там його ніхто не бачить, а колайдер уже свій
+                if (headless) return true;
 
                 item.ItemDrop.m_itemData.m_shared.m_icons = new[] { icon };
 

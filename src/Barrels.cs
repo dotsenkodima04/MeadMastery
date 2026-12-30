@@ -87,12 +87,23 @@ namespace MeadMastery
             }
             else
             {
-                // Запасний вигляд: ванільна бочка з відтінком, щоб дві бочки хоч якось відрізнялись
-                foreach (Renderer r in prefab.GetComponentsInChildren<Renderer>())
+                // Запасний вигляд: ванільна бочка з відтінком, щоб дві бочки хоч якось відрізнялись.
+                // Фарбування — лише там, де є графіка, і воно не має зірвати реєстрацію споруди.
+                if (!CustomVisuals.Headless)
                 {
-                    foreach (Material m in r.materials)
+                    try
                     {
-                        if (m.HasProperty("_Color")) m.color = fallbackTint;
+                        foreach (Renderer r in prefab.GetComponentsInChildren<Renderer>())
+                        {
+                            foreach (Material m in r.materials)
+                            {
+                                if (m != null && m.HasProperty("_Color")) m.color = fallbackTint;
+                            }
+                        }
+                    }
+                    catch (System.Exception e)
+                    {
+                        Jotunn.Logger.LogWarning($"MeadMastery: fallback tint for '{name}' not applied: {e.GetBaseException().Message}");
                     }
                 }
                 prefab.transform.localScale *= FallbackScale;

@@ -17,7 +17,7 @@ namespace MeadMastery
     {
         public const string PluginGUID = "com.valmods.meadmastery";
         public const string PluginName = "MeadMastery";
-        public const string PluginVersion = "1.0.0";
+        public const string PluginVersion = "1.0.1";
 
         public static MeadMasteryPlugin Instance { get; private set; }
         public static Skills.SkillType FermentingSkill { get; private set; }
